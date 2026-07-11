@@ -1,6 +1,7 @@
 import KpiCard from "../components/KpiCard";
 import { dashboardCards } from "../data/dashboardCards";
 import IncomeExpenseChart from "../components/charts/IncomeExpenseChart";
+import ExpenseCategoryChart from "../components/charts/ExpenseCategoryChart";
 
 function Dashboard() {
   return (
@@ -23,8 +24,12 @@ function Dashboard() {
           />
         ))}
       </section>
-      <div className="mt-4">
-        <IncomeExpenseChart />
+      <div className="mt-4 grid grid-cols-3 gap-4">
+        <div className="col-span-2">
+          <IncomeExpenseChart />
+        </div>
+
+        <ExpenseCategoryChart />
       </div>
     </main>
   );
