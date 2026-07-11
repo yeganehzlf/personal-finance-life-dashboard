@@ -1,5 +1,6 @@
 import KpiCard from "../components/KpiCard";
 import { dashboardCards } from "../data/dashboardCards";
+import IncomeExpenseChart from "../components/charts/IncomeExpenseChart";
 
 function Dashboard() {
   return (
@@ -22,6 +23,9 @@ function Dashboard() {
           />
         ))}
       </section>
+      <div className="mt-4">
+        <IncomeExpenseChart />
+      </div>
     </main>
   );
 }
