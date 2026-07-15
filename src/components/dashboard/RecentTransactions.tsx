@@ -1,6 +1,7 @@
-import { recentTransactions } from "../../data/recentTransactions";
+import { useTransactions } from "../../hooks/useTransactions";
 
 function RecentTransactions() {
+  const { transactions } = useTransactions();
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5">
       <div className="mb-5 flex items-center justify-between">
@@ -20,7 +21,7 @@ function RecentTransactions() {
       </div>
 
       <div className="space-y-4">
-        {recentTransactions.map((transaction) => (
+        {transactions.map((transaction) => (
           <div
             key={transaction.id}
             className="flex items-center justify-between border-b border-slate-800 pb-4 last:border-none last:pb-0"

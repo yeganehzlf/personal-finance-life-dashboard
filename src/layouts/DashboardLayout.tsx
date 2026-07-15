@@ -1,15 +1,17 @@
+import { Outlet } from "react-router-dom";
+
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
-import Dashboard from "../pages/Dashboard";
 
 function DashboardLayout() {
   return (
-    <div className="min-h-screen bg-slate-950 text-white flex">
+    <div className="flex min-h-screen bg-slate-950 text-white">
       <Sidebar />
 
-      <div className="flex-1 flex flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Topbar />
-        <Dashboard />
+
+        <Outlet />
       </div>
     </div>
   );
