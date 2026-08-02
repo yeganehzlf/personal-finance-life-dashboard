@@ -14,6 +14,7 @@ import {
 type TransactionContextValue = {
   transactions: Transaction[];
   addTransaction: (transaction: Transaction) => void;
+  deleteTransaction: (id: string) => void;
 };
 
 export const TransactionContext =
@@ -40,10 +41,21 @@ export function TransactionProvider({
       ...currentTransactions,
     ]);
   }
+  function deleteTransaction(id: string) {
+      setTransactions((currentTransactions) => 
+        currentTransactions.filter(
+          (transaction) => transaction.id !== id
+        )
+      );
+    }
 
   return (
     <TransactionContext.Provider
-      value={{ transactions, addTransaction }}
+      value={{ 
+        transactions,
+        addTransaction, 
+        deleteTransaction,
+      }}
     >
       {children}
     </TransactionContext.Provider>
