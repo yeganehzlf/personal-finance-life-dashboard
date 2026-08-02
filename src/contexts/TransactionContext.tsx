@@ -15,6 +15,7 @@ type TransactionContextValue = {
   transactions: Transaction[];
   addTransaction: (transaction: Transaction) => void;
   deleteTransaction: (id: string) => void;
+  updateTransaction: (updatedTransaction: Transaction) => void;
 };
 
 export const TransactionContext =
@@ -48,6 +49,15 @@ export function TransactionProvider({
         )
       );
     }
+  function updateTransaction(updatedTransaction: Transaction) {
+  setTransactions((currentTransactions) =>
+    currentTransactions.map((transaction) =>
+      transaction.id === updatedTransaction.id
+        ? updatedTransaction
+        : transaction
+    )
+  );
+}
 
   return (
     <TransactionContext.Provider
@@ -55,6 +65,7 @@ export function TransactionProvider({
         transactions,
         addTransaction, 
         deleteTransaction,
+        updateTransaction
       }}
     >
       {children}

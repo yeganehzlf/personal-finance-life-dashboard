@@ -1,12 +1,16 @@
-import { FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiTrash2 } from "react-icons/fi";
 import { useTransactions } from "../../hooks/useTransactions";
 import type { Transaction } from "../../types/transaction";
 
 type TransactionItemProps = {
   transaction: Transaction;
+  onEdit: (transaction: Transaction) => void;
 };
 
-function TransactionItem({ transaction }: TransactionItemProps) {
+function TransactionItem({ 
+  transaction, 
+  onEdit,
+ }: TransactionItemProps) {
   const isIncome = transaction.type === "income";
   const { deleteTransaction } = useTransactions();
 
@@ -42,6 +46,14 @@ function TransactionItem({ transaction }: TransactionItemProps) {
           className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-rose-400"
         >
           <FiTrash2 size={17} />
+        </button>
+        <button
+          type="button"
+          onClick={() => onEdit(transaction)}
+          aria-label={`Edit ${transaction.title}`}
+          className="rounded-lg p-2 text-slate-400 transition hover:bg-slate-800 hover:text-indigo-400"
+        >
+          <FiEdit2 size={17} />
         </button>
       </div>
     </div>

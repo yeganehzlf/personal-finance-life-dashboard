@@ -2,8 +2,13 @@ import { useState } from "react";
 import { useTransactions } from "../../hooks/useTransactions";
 import TransactionFilters from "./TransactionFilters";
 import TransactionItem from "./TransactionItem";
+import type { Transaction } from "../../types/transaction";
 
-function TransactionList() {
+type TransactionListProps = {
+  onEdit: (transaction: Transaction) => void;
+};
+
+function TransactionList({ onEdit }: TransactionListProps) {
   const { transactions } = useTransactions();
   const [selectedType, setSelectedType] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
@@ -43,7 +48,11 @@ function TransactionList() {
       ) : (
         <div>
           {filteredTransactions.map((transaction) => (
-            <TransactionItem key={transaction.id} transaction={transaction} />
+            <TransactionItem
+              key={transaction.id}
+              transaction={transaction}
+              onEdit={onEdit}
+            />
           ))}
         </div>
       )}
